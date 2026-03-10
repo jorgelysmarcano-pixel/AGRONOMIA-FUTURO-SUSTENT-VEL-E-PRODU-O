@@ -1,0 +1,236 @@
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0014; /* preto com fundo roxo profundo */
+            background-image: radial-gradient(circle at 30% 10%, #2e0047 0%, #0a0010 90%);
+            color: #f0e6ff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        /* estrelas lilás no fundo (efeito sutíl) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent;
+            background-image: 
+                radial-gradient(2px 2px at 15px 80px, #d9b0ff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 72px 430px, #c68eff, rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 250px 120px, #cb9eff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 400px 700px, #e1c0ff, rgba(0,0,0,0)),
+                radial-gradient(4px 4px at 900px 200px, #b87cff, rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 1200px 550px, #dbb5ff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 80px 920px, #f0dcff, rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 650px 400px, #c58cff, rgba(0,0,0,0));
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* menu, conteúdo etc ficam acima das estrelas */
+        .menu, .container, footer { position: relative; z-index: 2; }
+
+        /* ---- menu fixo / topo ---- */
+        .menu {
+            background: rgba(10, 0, 18, 0.85);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid #6a1f9a;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        }
+        .menu a {
+            color: #e6d0ff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .menu a:hover {
+            color: #ffffff;
+            border-bottom-color: #c372ff;
+        }
+
+        /* container principal */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* cada slide vira uma "página" no site (cards temáticos) */
+        .slide-card {
+            background: rgba(20, 0, 35, 0.7);
+            backdrop-filter: blur(3px);
+            border: 1px solid #4a1c6e;
+            border-radius: 2.5rem 1rem 2.5rem 1rem;
+            padding: 2.5rem 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 35px -10px #00000080;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        .slide-card:hover {
+            box-shadow: 0 25px 45px -8px #a55eff40;
+            border-color: #a55eff;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #f2e4ff, #c58aff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        .subhead {
+            font-size: 1.8rem;
+            color: #dbb5ff;
+            margin-bottom: 1.5rem;
+            border-left: 8px solid #a65bcf;
+            padding-left: 1.2rem;
+        }
+        h2 {
+            font-size: 2.2rem;
+            color: #f0dcff;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        h2 i {
+            color: #ba7cff;
+            font-size: 2rem;
+        }
+        .quote-block {
+            background: #150022;
+            padding: 1.8rem;
+            border-radius: 2rem 1rem 2rem 1rem;
+            margin: 2rem 0;
+            border-left: 8px solid #b77eff;
+            font-style: italic;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #f2e0ff;
+            box-shadow: 0 0 20px #622b93;
+        }
+        .quote-block i {
+            color: #ca9cff;
+            margin-right: 0.5rem;
+        }
+        .bullet-list {
+            list-style: none;
+            margin: 1.8rem 0;
+        }
+        .bullet-list li {
+            margin: 1rem 0;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(70, 20, 110, 0.3);
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid #7a3dbb;
+        }
+        .bullet-list li i {
+            color: #d69eff;
+            font-size: 1.8rem;
+            width: 2rem;
+        }
+
+        /* cards internos para ILPF / tecnologia */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .tech-card {
+            background: #10001e;
+            border: 1px solid #6d30ad;
+            border-radius: 2rem 0.5rem 2rem 0.5rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .tech-card i {
+            font-size: 3.2rem;
+            color: #cf9eff;
+            margin-bottom: 1rem;
+        }
+        .tech-card p {
+            font-size: 1.2rem;
+            color: #e2ceff;
+        }
+        .highlight {
+            color: #f0c4ff;
+            font-weight: 700;
+        }
+
+        /* botão interativo JS */
+        .interactive-area {
+            display: flex;
+            justify-content: center;
+            margin: 3rem 0 2rem;
+        }
+        .btn-estrela {
+            background: #2a0042;
+            border: 2px solid #b569ff;
+            color: #f0e0ff;
+            padding: 1.2rem 2.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 20px #a44cff;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .btn-estrela i {
+            font-size: 1.8rem;
+            color: #ffea9e;
+        }
+        .btn-estrela:hover {
+            background: #3f006b;
+            box-shadow: 0 0 35px #cf93ff;
+            transform: scale(1.02);
+        }
+        .mensagem-js {
+            text-align: center;
+            font-size: 1.5rem;
+            background: #22003a;
+            padding: 1.2rem;
+            border-radius: 100px;
+            margin: 1rem auto;
+            max-width: 600px;
+            border: 2px solid #b683ff;
+            transition: 0.2s;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            border-top: 2px dashed #4b2b73;
+            color: #b894e6;
+        }
+
+        /* responsividade fina */
+        @media (max-width: 680px) {
+            h1 { font-size: 2.5rem; }
+            .subhead { font-size: 1.4rem; }
+            .quote-block { font-size: 1.2rem; }
+            .menu a { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
